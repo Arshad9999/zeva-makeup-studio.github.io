@@ -114,10 +114,9 @@ document.addEventListener('DOMContentLoaded', () => {
       } else {
         throw new Error('Local QRCode library not ready');
       }
-    } catch (e) {
-      // Guaranteed Fallback to Image
-      const encodedUrl = encodeURIComponent(targetUrl);
-      targetContainer.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodedUrl}" alt="Scan to Book on WhatsApp" width="150" height="150" loading="eager" />`;
+    } catch {
+      targetContainer.removeAttribute('title');
+      targetContainer.textContent = 'QR code unavailable. Use the WhatsApp link below to open your request.';
     }
   }
 
